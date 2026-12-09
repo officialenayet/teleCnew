@@ -14,17 +14,17 @@
       };
       window.__tcBootError = function (msg) {
         var root = document.getElementById('root');
-        if (root && !root.hasChildNodes()) {
+        if (root) {
           root.innerHTML = '<div style="padding:24px;font-family:sans-serif;color:#ef4444"><h3>TeleCloud failed to load</h3><pre style="white-space:pre-wrap;font-size:12px;color:#141413">' + String(msg) + '</pre></div>';
         }
       };
       window.addEventListener('error', function (e) { window.__tcBootError(e.message || e.error); });
       window.addEventListener('unhandledrejection', function (e) { window.__tcBootError(e.reason); });
     </script>
-    <script type="module" crossorigin src="/assets/index-Cd9wlzW6.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-Bn3Y0JdE.css">
+    <script type="module" crossorigin src="./assets/index-BWXSybpZ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Db-yGNnF.css">
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root" style="padding:24px;font-family:sans-serif;color:#73726c">Loading TeleCloud…</div>
   </body>
 </html>
