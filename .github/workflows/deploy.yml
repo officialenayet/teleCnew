@@ -13,14 +13,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Auto-extract Web ZIP if present
+        shell: bash
+        run: |
+          shopt -s nullglob
+          TARGET_ZIP=""
+          if [ -f "telecloud_web_serverless.zip" ]; then
+            TARGET_ZIP="telecloud_web_serverless.zip"
+          else
+            for z in $(ls -t *.zip 2>/dev/null); do
+              if unzip -l "$z" 2>/dev/null | grep -q "package.json"; then
+                TARGET_ZIP="$z"
+                break
+              fi
+            done
+          fi
+          if [ -n "$TARGET_ZIP" ]; then
+            echo "Extracting $TARGET_ZIP..."
+            unzip -o "$TARGET_ZIP" -d .
+          else
+            echo "No web zip found, using existing repo files."
+          fi
+
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+
       - run: npm install
       - run: npm run build
         env:
           VITE_TG_API_ID: ${{ secrets.TG_API_ID }}
           VITE_TG_API_HASH: ${{ secrets.TG_API_HASH }}
+
       - name: Deploy dist to gh-pages branch
         uses: peaceiris/actions-gh-pages@v4
         with:
