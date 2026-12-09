@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TeleCloud — Telegram Cloud Storage</title>
+    <script>
+      window.global = window.globalThis = window;
+      window.process = window.process || {
+        env: {},
+        version: 'v18.0.0',
+        browser: true,
+        nextTick: function (cb) { setTimeout(cb, 0); }
+      };
+      window.__tcBootError = function (msg) {
+        var root = document.getElementById('root');
+        if (root && !root.hasChildNodes()) {
+          root.innerHTML = '<div style="padding:24px;font-family:sans-serif;color:#ef4444"><h3>TeleCloud failed to load</h3><pre style="white-space:pre-wrap;font-size:12px;color:#141413">' + String(msg) + '</pre></div>';
+        }
+      };
+      window.addEventListener('error', function (e) { window.__tcBootError(e.message || e.error); });
+      window.addEventListener('unhandledrejection', function (e) { window.__tcBootError(e.reason); });
+    </script>
+    <script type="module" crossorigin src="./assets/index-DVcyOkQf.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bn3Y0JdE.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
