@@ -1,3 +1,4 @@
+import { Buffer } from 'buffer';
 import { Api, TelegramClient } from 'telegram';
 import { StringSession } from 'telegram/sessions';
 import { CustomFile } from 'telegram/client/uploads';
@@ -465,7 +466,7 @@ export class TeleCloudWebClient {
         message: caption,
         replyTo: topicId || undefined,
         forceDocument: true,
-      });
+      } as any);
       return msg;
     };
 
@@ -552,7 +553,7 @@ export class TeleCloudWebClient {
           }
         },
       })) as Buffer;
-      chunks.push(new Uint8Array(buf));
+      chunks.push(new Uint8Array(buf) as unknown as BlobPart);
     }
     const blob = new Blob(chunks, { type: entry.mime || 'application/octet-stream' });
     const url = URL.createObjectURL(blob);
@@ -576,7 +577,7 @@ export class TeleCloudWebClient {
           }
         },
       })) as Buffer;
-      chunks.push(new Uint8Array(buf));
+      chunks.push(new Uint8Array(buf) as unknown as BlobPart);
     }
     const blob = new Blob(chunks, { type: entry.mime || 'application/octet-stream' });
     return URL.createObjectURL(blob);
@@ -600,10 +601,10 @@ export class TeleCloudWebClient {
       onStatus(`Zipping ${i + 1}/${targetEntries.length}: ${e.name}`);
       const partIds = e.parts.length > 0 ? e.parts : [e.msgId];
       const msgs = await this.client!.getMessages(chat, { ids: partIds });
-      const parts: Uint8Array[] = [];
+      const parts: BlobPart[] = [];
       for (const m of msgs) {
         const buf = (await this.client!.downloadMedia(m, {})) as Buffer;
-        parts.push(new Uint8Array(buf));
+        parts.push(new Uint8Array(buf) as unknown as BlobPart);
       }
       const relTopic = e.topic.startsWith(basePrefix) ? e.topic.slice(basePrefix.length).replace(/^\/+/, '') : e.topic;
       const entryPath = relTopic ? `${relTopic}/${e.name}` : e.name;
