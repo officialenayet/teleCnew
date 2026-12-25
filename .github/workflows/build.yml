@@ -42,7 +42,7 @@ jobs:
           VER=$(grep -oE 'versionName = "[^"]+"' app/build.gradle.kts | head -n1 | cut -d'"' -f2)
           VER="${VER:-latest}"
           TITLE="TeleCloud Latest APK (v${VER})"
-          NOTES="Direct APK download for TeleCloud v${VER} (commit ${GITHUB_SHA::7}). Includes private on-device AES-256 encrypted Peoples feature."
+          NOTES="Direct APK download for TeleCloud v${VER} (commit ${GITHUB_SHA::7}). Includes on-device Peoples (account-scoped logout keep/delete + 4-digit PIN encrypted .tcpb backup/restore)."
           if gh release view latest >/dev/null 2>&1; then
             gh release upload latest TeleCloud-debug.apk --clobber
             gh release edit latest --title "$TITLE" --notes "$NOTES" --latest
